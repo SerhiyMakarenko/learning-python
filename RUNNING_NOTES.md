@@ -1,0 +1,4 @@
+- Return the condition directly.
+- Use a set when the question is "have I seen this before?"
+- Handle empty input without a special case.
+- Use list[int], not List[int].

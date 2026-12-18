@@ -22,3 +22,12 @@ class Jar:
     def __str__(self):
         return "🍪" * self._size
 ```
+## Shorter Version of Clamping:
+Something like that:
+```
+0 if raw_cpu_load < 0 else 1 if raw_cpu_load > 1 else raw_cpu_load
+```
+Can be replaced with this:
+```
+max(0, min(raw_cpu_load, 1))
+```
