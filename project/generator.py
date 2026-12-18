@@ -1,7 +1,9 @@
 import csv
 import datetime
-from random import choices, uniform, gauss, seed
+from random import getrandbits, choices, uniform, gauss, seed
 
+NUM_DEVICES = 5
+NUM_READINGS = 3
 models = [
     {'model': 'stb-100', 'share': 20, 'idle_temp': 36, 'idle_power': 20, 'max_power': 26},
     {'model': 'stb-200', 'share': 50, 'idle_temp': 30, 'idle_power': 18, 'max_power': 26},
@@ -37,12 +39,28 @@ class Device:
         return self._device_id, self._region["region"], self._model["model"], self._cpu_load, self._cpu_temp, self._uptime, self._power
 
 
+def make_device(device_id, model_weights, region_weights):
+    cpu_load = uniform(0.05, 0.35)
+    starting_uptime = round(uniform(0, 2592000))
+    return Device(choices(models, model_weights)[0], choices(regions, region_weights)[0], cpu_load, device_id, starting_uptime)
+
+
 def main():
+    seen = set()
+    devices = []
     model_weights = [model["share"] for model in models]
     region_weights = [region["share"] for region in regions]
-    device = Device(choices(models, model_weights)[0], choices(regions, region_weights)[0], 0.05, "d-8f3a2c", 0)
-    for _ in range(3):
-        print(device.readings())
+    i = 0
+    while i < NUM_DEVICES:
+        device_id = "d-" + format(getrandbits(24), "06x")
+        if device_id in seen:
+            continue
+        seen.add(device_id)
+        devices.append(make_device(device_id, model_weights,region_weights))
+        i += 1
+    for _ in range(NUM_READINGS):
+        for device in devices:
+            print(device.readings())
 
 
 if __name__ == "__main__":
