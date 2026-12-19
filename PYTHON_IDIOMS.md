@@ -31,3 +31,22 @@ Can be replaced with this:
 ```
 max(0, min(raw_cpu_load, 1))
 ```
+## Shorter Version of if Statement:
+Something like that:
+```
+        if self._overheat is not None:
+            if self._overheat <= minute:
+```
+Can be replaced with this:
+```
+        if self._overheat is not None and self._overheat <= minute:
+```
+# f-strings Make the Printed Lines Shorter:
+Something like that:
+```
+        print("Device ID: " + overheat_device.device_id + ", " + "Minute: " + str(overheat_start_minute))
+```
+Can be replaced with this:
+```
+        print(f"Device ID: {overheat_device.device_id}, Minute: {overheat_start_minute}")
+```
